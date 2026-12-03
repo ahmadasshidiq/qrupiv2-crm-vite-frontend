@@ -29,6 +29,7 @@ import {
 import type { NavigationItem } from "../types";
 import {
   canAccessMenu,
+  hasPermission,
   getAuthUser,
   getRoleName,
   clearSession,
@@ -152,13 +153,13 @@ function NavigationGroup({
       ...item,
       children: item.children?.filter(
         (child) =>
-        child.href.endsWith("/me") || canAccessMenu(modelFromHref(child.href)),
+        child.href.endsWith("/me") || canOpenItem(child),
       ),
     }))
     .filter(
       (item) =>
         modelFromHref(item.href) === "dashboard" ||
-        canAccessMenu(modelFromHref(item.href)) ||
+        canOpenItem(item) ||
         Boolean(item.children?.length),
     );
 
@@ -253,6 +254,11 @@ function NavigationGroup({
   );
 }
 
+function canOpenItem(item: NavigationItem) {
+  const model = modelFromHref(item.href);
+  return item.readOnly ? hasPermission(model, "get-all") : canAccessMenu(model);
+}
+
 function modelFromHref(href: string) {
   const path = href.split("?")[0].replace(/^\//, "");
   const aliases: Record<string, string> = {
@@ -267,6 +273,10 @@ function modelFromHref(href: string) {
     users: "users",
     roles: "roles",
     announcements: "notifications",
+    "subscription-plans": "subscription-plans",
+    subscriptions: "subscriptions",
+    invoices: "invoices",
+    "invoice-payments": "invoice-payments",
   };
   return aliases[path] ?? path;
 }

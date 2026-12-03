@@ -5,6 +5,16 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import type { HugeiconsProps, IconSvgElement } from "@hugeicons/react";
 import {
   Activity01Icon,
+  BankIcon,
+  Clock01Icon,
+  Copy01Icon,
+  CreditCardIcon,
+  CrownIcon,
+  Invoice01Icon,
+  Money03Icon,
+  Package01Icon,
+  RefreshIcon,
+  Wallet01Icon,
   Activity03Icon,
   Add01Icon,
   AddCircleIcon,
@@ -190,3 +200,13 @@ export const Underline = createIcon(TextUnderlineIcon, "Underline");
 export const UploadCloud = createIcon(CloudUploadIcon, "UploadCloud");
 export const UserCog = createIcon(UserSettings01Icon, "UserCog");
 export const Video = createIcon(Video01Icon, "Video");
+export const Banknote = createIcon(Money03Icon, "Banknote");
+export const Bank = createIcon(BankIcon, "Bank");
+export const Clock = createIcon(Clock01Icon, "Clock");
+export const Copy = createIcon(Copy01Icon, "Copy");
+export const CreditCard = createIcon(CreditCardIcon, "CreditCard");
+export const Crown = createIcon(CrownIcon, "Crown");
+export const InvoiceIcon = createIcon(Invoice01Icon, "InvoiceIcon");
+export const Package = createIcon(Package01Icon, "Package");
+export const RefreshCw = createIcon(RefreshIcon, "RefreshCw");
+export const Wallet = createIcon(Wallet01Icon, "Wallet");

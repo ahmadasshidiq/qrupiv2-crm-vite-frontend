@@ -51,6 +51,29 @@ const MODULE_BEHAVIORS: Record<string, ModuleBehavior> = {
       { key: "content", label: "Isi dokumen", type: "textarea" },
     ],
   },
+  "Paket Langganan": {
+    endpoint: "/subscription-plans",
+    fields: [
+      { key: "name", label: "Nama paket" },
+      { key: "duration_months", label: "Durasi (bulan)", type: "number" },
+      { key: "price_per_student", label: "Harga per siswa", type: "number" },
+      { key: "min_students", label: "Minimal siswa", type: "number" },
+      { key: "is_active", label: "Aktif", type: "boolean" },
+      { key: "description", label: "Deskripsi", type: "textarea" },
+    ],
+  },
+  Langganan: {
+    endpoint: "/subscriptions",
+    fields: [],
+  },
+  Tagihan: {
+    endpoint: "/invoices",
+    fields: [],
+  },
+  "Riwayat Pembayaran": {
+    endpoint: "/invoice-payments",
+    fields: [],
+  },
   "Grup Pembelajaran": {
     endpoint: "/learning-groups",
     fields: [

@@ -6,6 +6,8 @@ export type NavigationItem = {
   icon: AppIcon;
   badge?: string;
   roles?: string[];
+  /** Show with read access only (no create/update needed), e.g. history pages. */
+  readOnly?: boolean;
   children?: NavigationItem[];
 };
 
