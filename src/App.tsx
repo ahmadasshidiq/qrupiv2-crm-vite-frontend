@@ -41,6 +41,13 @@ import { ACTIVITY_ITEMS_PAGE_CONFIG } from "@/pages/activity-items/page.config";
 import LegalPage from "@/pages/legal/page";
 import LegalDocumentsPage from "@/pages/legal-documents/page";
 import { LEGAL_DOCUMENTS_PAGE_CONFIG } from "@/pages/legal-documents/page.config";
+import SubscriptionPlansPage from "@/pages/subscription-plans/page";
+import { SUBSCRIPTION_PLANS_PAGE_CONFIG } from "@/pages/subscription-plans/page.config";
+import SubscriptionsPage from "@/pages/subscriptions/page";
+import InvoicesPage from "@/pages/invoices/page";
+import InvoiceDetailPage from "@/pages/invoices/detail-page";
+import { INVOICES_PAGE_CONFIG } from "@/pages/invoices/page.config";
+import InvoicePaymentsPage from "@/pages/invoice-payments/page";
 import AnnouncementsPage from "@/pages/announcements/page";
 import AnnouncementFormPage from "@/pages/announcements/form-page";
 
@@ -139,6 +146,13 @@ function App() {
             }
           />
           {moduleFormRoutes("/legal-documents", LEGAL_DOCUMENTS_PAGE_CONFIG)}
+          <Route path="/subscription-plans" element={<PermissionRoute model="subscription-plans"><SubscriptionPlansPage /></PermissionRoute>} />
+          {moduleFormRoutes("/subscription-plans", SUBSCRIPTION_PLANS_PAGE_CONFIG)}
+          <Route path="/subscriptions" element={<PermissionRoute model="subscriptions"><SubscriptionsPage /></PermissionRoute>} />
+          <Route path="/invoices" element={<PermissionRoute model="invoices"><InvoicesPage /></PermissionRoute>} />
+          <Route path="/invoices/create" element={<PermissionRoute model="invoices" action="create"><BackendModuleFormPage config={INVOICES_PAGE_CONFIG} mode="create" /></PermissionRoute>} />
+          <Route path="/invoices/:id/view" element={<PermissionRoute model="invoices" action="get-by-id"><InvoiceDetailPage /></PermissionRoute>} />
+          <Route path="/invoice-payments" element={<PermissionRoute model="invoice-payments"><InvoicePaymentsPage /></PermissionRoute>} />
         </Route>
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>

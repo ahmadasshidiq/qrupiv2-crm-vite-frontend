@@ -2,13 +2,16 @@ import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/pages/dashboard/components/app-sidebar";
+import { useSubscriptionState } from "@/hooks/use-subscription-state";
 import { AppHeader } from "./app-header";
+import { SubscriptionBanner } from "./subscription-banner";
 import { formatLongDate } from "@/lib/helper/date";
 import { getAuthUser, getRoleName } from "@/lib/auth/session";
 
 export function AppLayout() {
   const user = getAuthUser();
   const institution = user?.institution;
+  const subscriptionState = useSubscriptionState(institution?.id);
   const header = {
     title: institution?.name ?? "Qrupi CRM",
     institutionLogoUrl:
@@ -32,6 +35,7 @@ export function AppLayout() {
           userName={user?.name ?? "Pengguna Qrupi"}
           avatarUrl={user?.avatar_url ?? undefined}
         />
+        <SubscriptionBanner state={subscriptionState} />
         <Outlet />
       </SidebarInset>
     </SidebarProvider>

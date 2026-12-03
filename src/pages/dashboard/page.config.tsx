@@ -16,6 +16,11 @@ import {
   SquareActivity,
   FileText,
   Megaphone,
+  CreditCard,
+  InvoiceIcon,
+  Wallet,
+  Crown,
+  Package,
 } from "@/lib/icons";
 import type { NavigationItem, SearchSuggestion } from "./types";
 
@@ -83,6 +88,17 @@ export const INSIGHT_NAVIGATION: NavigationItem[] = [
 ];
 
 export const ADMINISTRATION_NAVIGATION: NavigationItem[] = [
+  {
+    label: "Langganan",
+    href: "/invoices",
+    icon: CreditCard,
+    children: [
+      { label: "Tagihan", href: "/invoices", icon: InvoiceIcon, readOnly: true },
+      { label: "Riwayat Pembayaran", href: "/invoice-payments", icon: Wallet, readOnly: true },
+      { label: "Periode Langganan", href: "/subscriptions", icon: Crown, readOnly: true },
+      { label: "Paket Langganan", href: "/subscription-plans", icon: Package },
+    ],
+  },
   {
     label: "Pengumuman",
     href: "/announcements",
